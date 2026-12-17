@@ -196,3 +196,7 @@ dialog .bar button:hover{background:var(--coral);color:var(--wine-deep)}
   .js .reveal{opacity:1;transform:none;transition:none}
   *{transition:none!important}
 }
+/* Keep big boards in proportion on wide screens */
+.cover img,.boards .wide .zoom img{width:auto;max-width:100%;max-height:min(78vh,760px);margin:0 auto}
+.cover,.boards .wide .zoom{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.boards figure:not(.wide) .zoom img{aspect-ratio:4/3;width:100%;height:auto;object-fit:contain;background:#fff}
