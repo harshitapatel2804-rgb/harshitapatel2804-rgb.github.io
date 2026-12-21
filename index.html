@@ -4,18 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harshita Patel · Portfolio book</title>
-<meta name="claude:search" content="A hardcover portfolio book for a graphic designer that opens and turns page by page on screen, with pages that bend and curl like paper. A pale sage linen cover with the designer's HP monogram and burgundy lettering opens onto two-page spreads of brand identity, logo, poster and advertising projects. Previous and next buttons, arrow keys and swipes turn the pages. Similar to a printed lookbook or flipbook.">
+<meta name="claude:search" content="A hardcover portfolio book for a graphic designer that opens and turns page by page on screen, with pages that bend and curl like paper. A pale sage linen cover with the designer's HP monogram and burgundy lettering opens onto two-page spreads of brand identity, logo, poster and advertising projects. Click or drag a page corner, use the arrow keys or swipe to turn the pages. Similar to a printed lookbook or flipbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light;--table:#2a2622;--ink:#f1ece3;--moss:#DCE3CF;--moss2:#AEB99B;--gold1:#f3dc9b;--gold2:#b8893a;--paper:#f6f2ea}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#3a342e 0%,var(--table) 60%,#1c1916 100%);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(4vw,16px);font-size:15px}
-header b{font-family:Unbounded,sans-serif;font-weight:700;font-size:16px}
-header span{opacity:.7}
-.stage{display:grid;place-items:center;padding:8px 16px;overflow:hidden;min-height:0}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#3a342e 0%,var(--table) 60%,#1c1916 100%);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:1fr}
+.stage{display:grid;place-items:center;padding:3vh 3vw;overflow:hidden;min-height:0;height:100vh;height:100dvh}
 .holder{position:relative;transition:transform 1s cubic-bezier(.645,.045,.355,1);will-change:transform}
 .holder.closed{transform:translateX(-25%)}
 .holder.back{transform:translateX(25%)}
@@ -40,23 +37,11 @@ header span{opacity:.7}
 .fly h2{font-family:Unbounded,sans-serif;font-size:calc(var(--bh) * .05);line-height:1.05;margin:0 0 4%}
 .fly p{margin:0 0 3%;font-size:calc(var(--bh) * .024);max-width:30ch;color:#4b463f}
 .back-c .cv{justify-content:center;align-items:center;text-align:center}
-nav{display:flex;justify-content:center;align-items:center;gap:16px;padding:12px 16px 20px}
-nav button{min-width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--ink);font:500 16px "Space Grotesk",sans-serif;padding:0 20px;cursor:pointer}
-nav button:hover{background:rgba(255,255,255,.14)}
-nav button:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
-nav button:disabled{opacity:.35;cursor:default}
-#count{min-width:9ch;text-align:center;opacity:.85}
-.hint{font-size:13px;opacity:.6;text-align:center;margin:-8px 0 12px}
 @media(prefers-reduced-motion:reduce){.holder{transition:none}}
 </style>
 </head>
 <body>
-<header><b>Harshita Patel</b><span>Portfolio 2026 · practice projects</span></header>
 <div class="stage"><div class="holder closed" id="holder"><div class="book" id="book" aria-live="polite"></div></div></div>
-<div>
-<nav aria-label="Turn pages"><button type="button" id="prev" aria-label="Previous page">← Back</button><span id="count">Cover</span><button type="button" id="next" aria-label="Next page">Open →</button></nav>
-<p class="hint">Drag a page corner, click a page, use the arrow keys or swipe to turn.</p>
-</div>
 <script src="page-flip.js"></script>
 <script>
 {
@@ -79,7 +64,7 @@ book.innerHTML=pages.map(p=>'<div class="page '+p[0].replace('hard','').replace(
 {const imgs=[...book.querySelectorAll('img')];let k=0;const nx=()=>{if(k>=imgs.length)return;const im=imgs[k++];(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(nx)};for(let j=0;j<4;j++)nx()}
 const stage=document.querySelector('.stage');
 function fit(){
- const r=stage.getBoundingClientRect(),maxW=r.width-32,maxH=r.height-16;
+ const r=stage.getBoundingClientRect(),cs=getComputedStyle(stage),maxW=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),maxH=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const w=Math.min(maxW,maxH*16/9),h=w*9/16;
  holder.style.width=Math.floor(w)+'px';holder.style.height=Math.floor(h)+'px';book.style.height=Math.floor(h)+'px';
  book.style.setProperty('--bh',h+'px');
@@ -88,15 +73,8 @@ fit();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const flip=new St.PageFlip(book,{width:480,height:540,size:'stretch',minWidth:150,maxWidth:2000,minHeight:168,maxHeight:2250,showCover:true,usePortrait:false,drawShadow:true,maxShadowOpacity:.6,flippingTime:reduce?1:1100,mobileScrollSupport:true,swipeDistance:30,showPageCorners:true,startZIndex:2,autoSize:true});
 flip.loadFromHTML(book.querySelectorAll('.page'));
-const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function label(i){
- if(i===0)return'Cover';if(i>=P-1)return'Back cover';if(i<=2)return'Inside cover';
- const k=Math.floor((i-1)/2);return k>=1&&k<=N?'Page '+k+' of '+N:'End';
-}
 function update(i){
  holder.classList.toggle('closed',i===0);holder.classList.toggle('back',i>=P-1);
- count.textContent=label(i);
- prev.disabled=i===0;next.disabled=i>=P-1;next.textContent=i===0?'Open →':'Next →';
  try{sessionStorage.setItem('pb-at',i)}catch(e){}
 }
 flip.on('flip',e=>update(e.data));
@@ -104,8 +82,6 @@ flip.on('changeOrientation',()=>update(flip.getCurrentPageIndex()));
 // slide the book to the middle as the cover starts to open or close, not after
 flip.on('changeState',e=>{const i=flip.getCurrentPageIndex();if(e.data==='read')update(i);else if(e.data==='flipping'){if(i===0)holder.classList.remove('closed');if(i>=P-1)holder.classList.remove('back')}});
 function go(d){const i=flip.getCurrentPageIndex();if(d>0){if(i>=P-3&&i<P-1)holder.classList.add('back');flip.flipNext('top')}else{if(i>=1&&i<=2)holder.classList.add('closed');flip.flipPrev('top')}}
-next.onclick=()=>go(1);
-prev.onclick=()=>go(-1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
 try{const s=+sessionStorage.getItem('pb-at');if(s>0&&s<P){holder.style.transition='none';flip.turnToPage(s);requestAnimationFrame(()=>requestAnimationFrame(()=>holder.style.transition=''))}}catch(e){}
 update(flip.getCurrentPageIndex());
