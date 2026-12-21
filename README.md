@@ -1,10 +1,12 @@
 # Harshita Patel, graphic design portfolio
 
-A one-page portfolio site for GitHub Pages: Veloura Coffee brand identity case study, WEARVIBE, RISE for AERO and The Donut Studio, in the Studio H28 brand.
+A portfolio book for GitHub Pages: thirteen self-initiated practice projects in brand identity, logo design, posters and advertising, by Harshita Patel (Studio H28).
 
-- `index.html`: the page
-- `styles.css`: the design
-- `script.js`: scroll fade-ins and the enlarge-an-image viewer
-- `assets/`: HP monogram (SVG) and project images (WebP)
+The pages turn like a real hardcover book. Drag a page corner, click a page, use the arrow keys or swipe.
 
-No build step. GitHub Pages serves the files as they are.
+- `index.html`: the book
+- `page-flip.js`: StPageFlip 2.0.7 (MIT licence), which draws the page curl
+- `logo-burgundy.png`: the HP monogram on the cover
+- `p/`: the book's pages (WebP)
+
+No build step. GitHub Pages serves the files as they are. The earlier one-page site is in this repository's history.

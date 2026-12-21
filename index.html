@@ -1,267 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harshita Patel, graphic designer</title>
-<meta name="claude:search" content="A one-page graphic design portfolio website with brand identity, logo and campaign poster projects. Visitors scroll through a burgundy hero, colour-banded case studies with an enlargeable board gallery, an about section, services and a contact band. Editorial serif type, burgundy, cream and coral, like a designer's personal portfolio site.">
-<meta name="description" content="Harshita Patel is a graphic designer in the Greater Toronto Area creating brand identities, logos, packaging and campaign graphics.">
-<meta name="theme-color" content="#591631">
-<link rel="icon" href="assets/hp-monogram.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshita Patel · Portfolio book</title>
+<meta name="claude:search" content="A hardcover portfolio book for a graphic designer that opens and turns page by page on screen, with pages that bend and curl like paper. A pale sage linen cover with the designer's HP monogram and burgundy lettering opens onto two-page spreads of brand identity, logo, poster and advertising projects. Previous and next buttons, arrow keys and swipes turn the pages. Similar to a printed lookbook or flipbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--table:#2a2622;--ink:#f1ece3;--moss:#DCE3CF;--moss2:#AEB99B;--gold1:#f3dc9b;--gold2:#b8893a;--paper:#f6f2ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#3a342e 0%,var(--table) 60%,#1c1916 100%);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(4vw,16px);font-size:15px}
+header b{font-family:Unbounded,sans-serif;font-weight:700;font-size:16px}
+header span{opacity:.7}
+.stage{display:grid;place-items:center;padding:8px 16px;overflow:hidden;min-height:0}
+.holder{position:relative;transition:transform 1s cubic-bezier(.645,.045,.355,1);will-change:transform}
+.holder.closed{transform:translateX(-25%)}
+.holder.back{transform:translateX(25%)}
+.book{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.page{background:var(--paper);overflow:hidden;user-select:none;-webkit-user-select:none}
+.page>img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+/* soft shading where each page meets the spine */
+.page::after{content:"";position:absolute;inset:0;pointer-events:none}
+.page.--left::after{background:linear-gradient(270deg,rgba(0,0,0,.2),rgba(0,0,0,.05) 5%,transparent 12%)}
+.page.--right::after{background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.05) 5%,transparent 12%)}
+.page.cover::after,.page.endpaper.hardin::after{background:none}
+/* hard cover */
+.cover{background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%),repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),var(--moss);box-shadow:inset 7px 0 12px -5px rgba(0,0,0,.45)}
+.cover.back-c{box-shadow:inset -7px 0 12px -5px rgba(0,0,0,.45)}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:11% 10%;color:#591631}
+.cv .logo{width:38%;height:auto;object-fit:contain}.cv .logo.sm{width:22%;margin-bottom:8%}
+.cv h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:calc(var(--bh) * .085);line-height:1;letter-spacing:-.02em;margin:0}
+.cv p{margin:0;font-size:calc(var(--bh) * .028);letter-spacing:.02em}
+.cv .rule{height:2px;width:30%;background:linear-gradient(90deg,#591631,#F47E76);margin:6% 0}
+.endpaper{background:radial-gradient(circle at 25% 25%,rgba(244,126,118,.18) 0 6%,transparent 6.5%) 0 0/14% 12.5%,radial-gradient(circle at 75% 75%,rgba(184,137,58,.22) 0 4%,transparent 4.5%) 0 0/14% 12.5%,#e9e1cf}
+.fly{display:flex;flex-direction:column;justify-content:center;padding:12%;color:#24211d}
+.fly h2{font-family:Unbounded,sans-serif;font-size:calc(var(--bh) * .05);line-height:1.05;margin:0 0 4%}
+.fly p{margin:0 0 3%;font-size:calc(var(--bh) * .024);max-width:30ch;color:#4b463f}
+.back-c .cv{justify-content:center;align-items:center;text-align:center}
+nav{display:flex;justify-content:center;align-items:center;gap:16px;padding:12px 16px 20px}
+nav button{min-width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--ink);font:500 16px "Space Grotesk",sans-serif;padding:0 20px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.14)}
+nav button:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+nav button:disabled{opacity:.35;cursor:default}
+#count{min-width:9ch;text-align:center;opacity:.85}
+.hint{font-size:13px;opacity:.6;text-align:center;margin:-8px 0 12px}
+@media(prefers-reduced-motion:reduce){.holder{transition:none}}
+</style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Harshita Patel, back to top">
-      <img src="assets/hp-monogram.svg" width="44" height="35" alt="">
-      <span>Harshita Patel<small>Graphic designer</small></span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a class="pill" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <section class="hero">
-    <img class="hero-mark" src="assets/hp-monogram-cream.svg" alt="">
-    <div class="wrap">
-      <div class="hero-text">
-        <p class="kicker">Graphic designer · Studio H28 · Greater Toronto Area</p>
-        <h1>Brands with one clear, memorable voice.</h1>
-        <p class="lede">I'm Harshita Patel. I design brand identities, logos, packaging and campaign graphics that feel warm, considered and made to be remembered, from the first sketch to the final social post.</p>
-        <div class="cta">
-          <a class="btn coral" href="#work">See my work</a>
-          <a class="btn line" href="#contact">Work with me</a>
-        </div>
-      </div>
-      <div class="stack" aria-hidden="true">
-        <img class="card c1" src="assets/img/veloura-campaign.webp" width="1536" height="1024" alt="">
-        <img class="card c2" src="assets/img/rise-aero.webp" width="900" height="1130" alt="">
-        <img class="card c3" src="assets/img/donut-studio.webp" width="1008" height="1256" alt="">
-      </div>
-    </div>
-    <div class="ticker" aria-hidden="true">
-      <div class="track">
-        <span>Brand identity</span><span>Logo design</span><span>Typography</span><span>Packaging</span><span>Social campaigns</span><span>Posters</span>
-        <span>Brand identity</span><span>Logo design</span><span>Typography</span><span>Packaging</span><span>Social campaigns</span><span>Posters</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="index" id="work">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2>Selected work</h2>
-        <p>Four self-initiated projects across brand identity, typography and campaign design, led by a complete Veloura Coffee case study.</p>
-      </div>
-      <div class="tiles">
-        <a class="tile t-veloura reveal" href="#veloura">
-          <img src="assets/img/veloura-logo-overview.webp" width="1536" height="1024" loading="lazy" alt="Veloura Coffee logo concept overview">
-          <span class="meta"><b>Veloura Coffee</b>Brand identity case study</span>
-        </a>
-        <a class="tile t-wear reveal" href="#wearvibe">
-          <img src="assets/img/wearvibe.webp" width="1180" height="604" loading="lazy" alt="WEARVIBE sneaker wordmark">
-          <span class="meta"><b>WEARVIBE</b>Typographic logo</span>
-        </a>
-        <a class="tile t-rise reveal" href="#rise">
-          <img src="assets/img/rise-aero.webp" width="900" height="1130" loading="lazy" alt="RISE campaign poster for AERO sneakers">
-          <span class="meta"><b>RISE for AERO</b>Campaign poster</span>
-        </a>
-        <a class="tile t-donut reveal" href="#donut">
-          <img src="assets/img/donut-studio.webp" width="1008" height="1256" loading="lazy" alt="The Donut Studio strawberry and cream poster">
-          <span class="meta"><b>The Donut Studio</b>Product poster</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="case veloura" id="veloura">
-    <div class="wrap">
-      <div class="case-intro reveal">
-        <div>
-          <p class="kicker">Brand identity case study · Concept project</p>
-          <h2>Veloura Coffee</h2>
-          <p class="tagline">Rooted in nature. Perfected in every cup.</p>
-        </div>
-        <div>
-          <p>A complete premium coffee identity designed to feel natural, warm, refined and memorable. The mark is a botanical V that brings together a coffee bean, a leaf and a rising line of steam. I took it from brand strategy and logo construction through colour, typography, patterns, stationery, cups, packaging, digital products and a full marketing campaign.</p>
-          <dl>
-            <div><dt>Role</dt><dd>Brand identity designer</dd></div>
-            <div><dt>Scope</dt><dd>Strategy, identity, packaging, digital</dd></div>
-            <div><dt>Tools</dt><dd>Canva, AI-assisted design</dd></div>
-          </dl>
-          <ul class="swatches" aria-label="Core palette">
-            <li><i style="background:#1F3A2E"></i>Forest<small>#1F3A2E</small></li>
-            <li><i style="background:#6B4E34"></i>Coffee<small>#6B4E34</small></li>
-            <li><i style="background:#C89A5E"></i>Warm tan<small>#C89A5E</small></li>
-            <li><i style="background:#F7F4ED"></i>Cream<small>#F7F4ED</small></li>
-          </ul>
-        </div>
-      </div>
-      <button class="zoom cover reveal" type="button" data-cap="Integrated marketing campaign">
-        <img src="assets/img/veloura-campaign.webp" width="1536" height="1024" loading="lazy" alt="Veloura integrated marketing campaign: hero banner, social posts, print and outdoor">
-      </button>
-    </div>
-  </section>
-
-  <section class="boards-band">
-    <div class="wrap">
-      <div class="story reveal">
-        <p class="kicker">The idea</p>
-        <h3>Good coffee. Good mood. Good day.</h3>
-        <p>Veloura celebrates the everyday ritual of coffee as a moment of comfort and connection. Its visual language pairs deep forest green, coffee brown, warm tan and cream with botanical details and elegant serif typography. Select any board to see it larger.</p>
-      </div>
-      <div class="boards">
-        <figure class="wide reveal"><button class="zoom" type="button" data-cap="Logo concept overview"><img src="assets/img/veloura-logo-overview.webp" width="1536" height="1024" loading="lazy" alt="Veloura logo concept overview with symbol parts, development, variations, palette and type"></button><figcaption>Logo concept overview</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Logo construction"><img src="assets/img/veloura-logo-concept.webp" width="1212" height="1297" loading="lazy" alt="Veloura logo concept board with sketches, symbol meaning and logo variations"></button><figcaption>Logo construction</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Mood board"><img src="assets/img/veloura-mood-board.webp" width="1122" height="1402" loading="lazy" alt="Veloura mood board of coffee, botanicals, textures and warm interiors"></button><figcaption>Mood board</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Colour system"><img src="assets/img/veloura-colour-system.webp" width="1536" height="1024" loading="lazy" alt="Veloura colour system with primary and accent palettes, tints and usage ratio"></button><figcaption>Colour system</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Typography"><img src="assets/img/veloura-typography.webp" width="1536" height="1024" loading="lazy" alt="Veloura typography board pairing Cinzel with a clean sans serif"></button><figcaption>Typography</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Brand patterns"><img src="assets/img/veloura-patterns.webp" width="1536" height="1024" loading="lazy" alt="Veloura brand pattern system with primary and secondary patterns"></button><figcaption>Brand patterns</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Stationery system"><img src="assets/img/veloura-stationery.webp" width="1536" height="1024" loading="lazy" alt="Veloura stationery system: business card, letterhead, envelope, folder and bag"></button><figcaption>Stationery system</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Business card"><img src="assets/img/veloura-business-card.webp" width="1500" height="1000" loading="lazy" alt="Veloura business cards, front and back"></button><figcaption>Business card</figcaption></figure>
-        <figure class="reveal"><button class="zoom" type="button" data-cap="Coffee cup collection"><img src="assets/img/veloura-cups.webp" width="1536" height="1024" loading="lazy" alt="Veloura coffee cup collection in several sizes with lids"></button><figcaption>Coffee cup collection</figcaption></figure>
-        <figure class="wide reveal"><button class="zoom" type="button" data-cap="Packaging system"><img src="assets/img/veloura-packaging.webp" width="1536" height="1024" loading="lazy" alt="Veloura packaging system: coffee bags, tins, pod box and gift box"></button><figcaption>Packaging system</figcaption></figure>
-        <figure class="wide reveal"><button class="zoom" type="button" data-cap="Gift experience"><img src="assets/img/veloura-gift-box.webp" width="1536" height="1024" loading="lazy" alt="Veloura gift box with tins and closure details"></button><figcaption>Gift experience</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="digital">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="kicker">Digital experience</p>
-        <h3>One identity across every touchpoint.</h3>
-        <p>The system carries into e-commerce and mobile ordering with the same colour, hierarchy, imagery and rewards, so the café, the cup and the app all feel like Veloura.</p>
-      </div>
-      <button class="zoom reveal" type="button" data-cap="Veloura website"><img src="assets/img/veloura-website.webp" width="1500" height="1000" loading="lazy" alt="Veloura e-commerce website design"></button>
-      <button class="zoom reveal" type="button" data-cap="Veloura mobile app"><img src="assets/img/veloura-app.webp" width="1000" height="1500" loading="lazy" alt="Veloura mobile ordering app screens"></button>
-    </div>
-  </section>
-
-  <section class="case project wear" id="wearvibe">
-    <div class="wrap">
-      <button class="zoom art reveal" type="button" data-cap="WEARVIBE wordmark"><img src="assets/img/wearvibe.webp" width="1180" height="604" loading="lazy" alt="WEARVIBE wordmark where the letters form a sneaker upper over a bold sole"></button>
-      <div class="reveal">
-        <p class="kicker">Typographic logo · Concept project</p>
-        <h2>WEARVIBE</h2>
-        <p>A sneaker wordmark study. The letters form the upper of a sneaker and a thick underline becomes its sole, so the silhouette comes through while the name stays easy to read.</p>
-        <dl>
-          <div><dt>Goal</dt><dd>Suggest a sneaker without losing legibility</dd></div>
-          <div><dt>Built in</dt><dd>Canva</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="case project rise" id="rise">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="kicker">Campaign poster · Concept project</p>
-        <h2>RISE for AERO</h2>
-        <p>A sneaker campaign poster for the AERO brand. A jumping figure breaks across the oversized headline, which adds depth and makes the model look as if they are leaping off the page.</p>
-        <dl>
-          <div><dt>Focus</dt><dd>Typography and movement</dd></div>
-          <div><dt>Built in</dt><dd>Canva</dd></div>
-        </dl>
-      </div>
-      <button class="zoom art tall reveal" type="button" data-cap="RISE campaign poster for AERO"><img src="assets/img/rise-aero.webp" width="900" height="1130" loading="lazy" alt="RISE poster: a man jumping in front of a huge headline for AERO sneakers"></button>
-    </div>
-  </section>
-
-  <section class="case project donut" id="donut">
-    <div class="wrap">
-      <button class="zoom art tall reveal" type="button" data-cap="The Donut Studio, strawberry and cream"><img src="assets/img/donut-studio.webp" width="1008" height="1256" loading="lazy" alt="Strawberry and Cream poster for The Donut Studio with an illustrated pink donut"></button>
-      <div class="reveal">
-        <p class="kicker">Product poster · Concept project</p>
-        <h2>The Donut Studio</h2>
-        <p>A strawberry-and-cream product poster with an illustrated donut as the hero, handwritten flavour notes and a soft pastel frame that keeps the mood light and sweet.</p>
-        <dl>
-          <div><dt>Focus</dt><dd>Illustration and hand lettering</dd></div>
-          <div><dt>Tagline</dt><dd>Little rings of happiness</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap">
-      <div class="seal reveal">
-        <img src="assets/hp-monogram.svg" width="264" height="211" alt="HP monogram for Studio H28: a serif H and P joined by a sweeping stroke with a coral leaf">
-        <span>Studio H28</span>
-      </div>
-      <div class="reveal">
-        <p class="kicker">About me</p>
-        <h2>Good design should feel clear, human and beautifully considered.</h2>
-        <p>I'm Harshita Patel, a graphic designer based in Mississauga, Ontario, with a love for expressive typography, calm colour palettes and genuine brand stories. I like making the logo, the packaging and the social posts feel like they belong to the same brand.</p>
-        <p>I'm finishing a Computer Science degree at Algoma University in December 2026, and that background brings structure and close attention to detail to my design work. I share my work under my studio name, Studio H28.</p>
-        <div class="lists">
-          <div>
-            <h4>What I design</h4>
-            <ul class="chips"><li>Brand identity</li><li>Logo design</li><li>Typography</li><li>Packaging</li><li>Social media graphics</li><li>Posters and print</li></ul>
-          </div>
-          <div>
-            <h4>Tools</h4>
-            <ul class="chips"><li>Canva</li><li>Figma</li><li>Adobe Illustrator, learning</li><li>Adobe Photoshop, learning</li></ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2>How I can help</h2>
-        <p>Open to junior graphic design roles and paid internships in the Greater Toronto Area, and to freelance brand projects.</p>
-      </div>
-      <div class="svc">
-        <article class="reveal"><h3>Brand identity</h3><p>Logos, colour, type and the guidelines that hold a new or growing brand together.</p></article>
-        <article class="reveal"><h3>Social and campaigns</h3><p>Connected campaigns and scroll-stopping posts that look like one brand in every format.</p></article>
-        <article class="reveal"><h3>Print and packaging</h3><p>Menus, posters, packaging, stationery and the small branded pieces people hold in their hands.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap reveal">
-      <p class="kicker">Have a project or a role in mind?</p>
-      <h2>Let's create something memorable.</h2>
-      <a class="btn coral big" href="mailto:harshitapatel2804@gmail.com">harshitapatel2804@gmail.com</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Harshita Patel · Studio H28</span>
-    <a href="#top">Back to top</a>
-  </div>
-</footer>
-
-<dialog id="viewer" aria-label="Enlarged image">
-  <div class="bar">
-    <span id="vcap"></span>
-    <div>
-      <button type="button" id="vprev" aria-label="Previous image">‹</button>
-      <button type="button" id="vnext" aria-label="Next image">›</button>
-      <button type="button" id="vclose">Close</button>
-    </div>
-  </div>
-  <img id="vimg" alt="">
-</dialog>
-
-<script src="script.js?v=2"></script>
+<header><b>Harshita Patel</b><span>Portfolio 2026 · practice projects</span></header>
+<div class="stage"><div class="holder closed" id="holder"><div class="book" id="book" aria-live="polite"></div></div></div>
+<div>
+<nav aria-label="Turn pages"><button type="button" id="prev" aria-label="Previous page">← Back</button><span id="count">Cover</span><button type="button" id="next" aria-label="Next page">Open →</button></nav>
+<p class="hint">Drag a page corner, click a page, use the arrow keys or swipe to turn.</p>
+</div>
+<script src="page-flip.js"></script>
+<script>
+{
+const N=27;
+const img=(i,side)=>'<img src="p/'+String(i).padStart(2,'0')+side+'.webp" alt="" decoding="async" draggable="false">';
+const coverFront='<div class="cv"><img class="logo" src="logo-burgundy.png" alt="Studio H28 HP monogram"><div><h1>Harshita<br>Patel</h1><div class="rule"></div><p>Portfolio 2026 · Studio H28</p></div></div>';
+const coverBack='<div class="cv"><img class="logo sm" src="logo-burgundy.png" alt=""><p>Brand identity · Logos · Posters · Ads</p><div class="rule" style="margin-inline:auto"></div><p>harshitapatel2804@gmail.com</p></div>';
+const flyleaf='<h2>Harshita Patel</h2><p>Graphic designer in Mississauga, Ontario.</p><p>Thirteen self-initiated practice projects, not client work.</p>';
+// every page face in reading order
+const pages=[['cover hard',coverFront],['endpaper hard hardin',''],['fly','',flyleaf]];
+pages[2]=['fly',flyleaf];
+for(let i=1;i<=N;i++){pages.push(['',img(i,'a')]);pages.push(['',img(i,'b')])}
+pages.push(['endpaper hard hardin',''],['cover back-c hard',coverBack]);
+// keep the count even, so the back cover closes on its own
+if(pages.length%2)pages.splice(pages.length-2,0,['endpaper','']);
+const P=pages.length;
+const book=document.getElementById('book'),holder=document.getElementById('holder');
+book.innerHTML=pages.map(p=>'<div class="page '+p[0].replace('hard','').replace('hardin','hardin')+'"'+(/\bhard\b/.test(p[0])?' data-density="hard"':'')+'>'+p[1]+'</div>').join('');
+// load and decode every page up front so nothing pops in during a turn
+{const imgs=[...book.querySelectorAll('img')];let k=0;const nx=()=>{if(k>=imgs.length)return;const im=imgs[k++];(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(nx)};for(let j=0;j<4;j++)nx()}
+const stage=document.querySelector('.stage');
+function fit(){
+ const r=stage.getBoundingClientRect(),maxW=r.width-32,maxH=r.height-16;
+ const w=Math.min(maxW,maxH*16/9),h=w*9/16;
+ holder.style.width=Math.floor(w)+'px';holder.style.height=Math.floor(h)+'px';book.style.height=Math.floor(h)+'px';
+ book.style.setProperty('--bh',h+'px');
+}
+fit();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flip=new St.PageFlip(book,{width:480,height:540,size:'stretch',minWidth:150,maxWidth:2000,minHeight:168,maxHeight:2250,showCover:true,usePortrait:false,drawShadow:true,maxShadowOpacity:.6,flippingTime:reduce?1:1100,mobileScrollSupport:true,swipeDistance:30,showPageCorners:true,startZIndex:2,autoSize:true});
+flip.loadFromHTML(book.querySelectorAll('.page'));
+const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function label(i){
+ if(i===0)return'Cover';if(i>=P-1)return'Back cover';if(i<=2)return'Inside cover';
+ const k=Math.floor((i-1)/2);return k>=1&&k<=N?'Page '+k+' of '+N:'End';
+}
+function update(i){
+ holder.classList.toggle('closed',i===0);holder.classList.toggle('back',i>=P-1);
+ count.textContent=label(i);
+ prev.disabled=i===0;next.disabled=i>=P-1;next.textContent=i===0?'Open →':'Next →';
+ try{sessionStorage.setItem('pb-at',i)}catch(e){}
+}
+flip.on('flip',e=>update(e.data));
+flip.on('changeOrientation',()=>update(flip.getCurrentPageIndex()));
+// slide the book to the middle as the cover starts to open or close, not after
+flip.on('changeState',e=>{const i=flip.getCurrentPageIndex();if(e.data==='read')update(i);else if(e.data==='flipping'){if(i===0)holder.classList.remove('closed');if(i>=P-1)holder.classList.remove('back')}});
+function go(d){const i=flip.getCurrentPageIndex();if(d>0){if(i>=P-3&&i<P-1)holder.classList.add('back');flip.flipNext('top')}else{if(i>=1&&i<=2)holder.classList.add('closed');flip.flipPrev('top')}}
+next.onclick=()=>go(1);
+prev.onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+try{const s=+sessionStorage.getItem('pb-at');if(s>0&&s<P){holder.style.transition='none';flip.turnToPage(s);requestAnimationFrame(()=>requestAnimationFrame(()=>holder.style.transition=''))}}catch(e){}
+update(flip.getCurrentPageIndex());
+let rt;addEventListener('resize',()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{fit();flip.update&&flip.update()})});
+window.__flip=flip;
+}
+</script>
 </body>
 </html>
