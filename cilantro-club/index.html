@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cilantro Club</title>
+<meta name="claude:search" content="A landing page for Cilantro Club, a made-up student taqueria, built as a practice web design concept. Visitors flip through tacos, a burrito, nachos and a quesadilla in a hero carousel where a giant word sits behind each real food photo and the background colour changes per dish, then scroll to a student deal, late-night hours and a footer. Soft agave green and masa cream, food photography cut-outs, restaurant website, menu showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F4EEDC;--paper:#FAF5E8;--nopal:#2F4630;--leaf:#6F8E5C;--wordc:#F5EFDF;--bg:#B3C9A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--nopal);font:16px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nopal);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);transition:background .6s}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Shrikhand',serif;font-size:24px;text-decoration:none;white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:50%;background:var(--nopal);display:grid;place-items:center;flex:none}
+.mark img{width:26px;transform:rotate(-30deg)}
+.links{display:flex;gap:30px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.links a:hover{border-bottom-color:currentColor}
+.navr{display:flex;align-items:center;gap:16px;font-weight:600;font-size:14px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--nopal);background:var(--nopal);color:var(--cream);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pill.ghost{background:transparent;color:var(--nopal)}
+.pill:hover{filter:brightness(1.15)}
+@media(max-width:900px){.links,.navr .hrs{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--bg);transition:background-color .7s ease;overflow:hidden;min-height:min(100svh,880px);margin-top:-68px;padding-top:68px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 50%,rgba(255,252,240,.5),rgba(255,252,240,0) 70%);pointer-events:none}
+.stage{position:relative;height:min(calc(100svh - 68px),812px);min-height:600px}
+.slide{position:absolute;inset:0;pointer-events:none}
+.word{position:absolute;left:0;right:0;top:3%;text-align:center;white-space:nowrap;overflow:hidden;line-height:.86;padding-top:.04em;font-family:'Big Shoulders Display',sans-serif;font-weight:900;letter-spacing:-.01em;font-size:calc(min(92vw,1320px) / var(--r));color:var(--wc)}
+.word span{display:inline-block;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.on .word span{transform:none}
+.dish{position:absolute;left:50%;top:var(--y);width:var(--w);transform:translate(-50%,0) translateX(40%) rotate(16deg);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s}
+.dish img{width:100%;filter:drop-shadow(0 26px 26px rgba(30,45,25,.3)) drop-shadow(0 6px 8px rgba(30,45,25,.2))}
+.on .dish{transform:translate(-50%,0);opacity:1}
+.off .dish{transform:translate(-50%,0) translateX(-45%) rotate(-16deg);opacity:0;transition-duration:.5s}
+.ing{position:absolute;opacity:0;transform:translateY(40px);transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s}
+.ing img{width:100%;filter:drop-shadow(0 12px 14px rgba(30,45,25,.2))}
+.ing.blur img{filter:blur(4px) drop-shadow(0 12px 14px rgba(30,45,25,.2))}
+.on .ing{opacity:1;transform:none;transition-delay:.15s}
+.off .ing{opacity:0;transform:translateY(-40px);transition-delay:0s}
+.panes{position:absolute;inset:0;pointer-events:none}
+.info,.inside{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.on.info,.on.inside{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.info{left:clamp(16px,4.5vw,64px);bottom:120px;width:min(360px,29vw)}
+.inside{right:clamp(16px,3.5vw,52px);bottom:150px;width:200px}
+.lab{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.75}
+.ttl{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(40px,4.4vw,60px);line-height:1;margin:10px 0 0;letter-spacing:-.01em}
+.dsc{margin:12px 0 0;opacity:.88;max-width:40ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600;font-size:15px}
+.row i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:none}
+.row i img{width:26px;height:26px;object-fit:contain}
+.ctrl{position:absolute;left:clamp(16px,4.5vw,64px);right:clamp(16px,4.5vw,64px);bottom:36px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:14px}
+.count{font-variant-numeric:tabular-nums;letter-spacing:.06em;white-space:nowrap}
+.bar{flex:0 1 200px;height:2px;background:rgba(47,70,48,.2);position:relative;overflow:hidden}
+.bar b{position:absolute;inset:0;background:var(--nopal);transform-origin:0 0;transform:scaleX(0)}
+.bar b.run{animation:fill var(--dur) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.dots{display:flex;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--nopal)}
+.dots button[aria-current=true]::after{background:var(--nopal)}
+.arw{margin-left:auto;display:flex;gap:10px}
+.arw button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--nopal);background:transparent;font-size:20px;line-height:1}
+.arw .nx{background:var(--nopal);color:var(--cream)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:900px){
+ .hero{min-height:0}
+ .stage{height:auto;min-height:0;aspect-ratio:1/1.02}
+ .word{top:4%;font-size:calc(94vw / var(--r))}
+ .dish{width:min(calc(var(--w) * 2.05),96%);top:calc(var(--y) * .62 + 6%)}
+ .ing.blur{display:none}
+ .ing{scale:1.35}
+ .panes{position:relative;display:grid;padding:0 16px}
+ .info,.inside{position:static;grid-area:1/1;width:auto}
+ .inside{grid-area:2/1;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px}
+ .inside .lab{width:100%}
+ .info{bottom:auto}
+ .ctrl{position:relative;left:auto;right:auto;bottom:auto;padding:16px 16px 28px}
+ .bar{display:none}
+}
+
+/* deals */
+section{padding:clamp(56px,8vw,110px) clamp(16px,4.5vw,64px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.big{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(64px,9vw,116px);line-height:.95;letter-spacing:-.02em;margin:0}
+.big b{font-family:'Big Shoulders Display',sans-serif;font-style:normal;font-weight:900;color:var(--leaf);font-size:1.32em;letter-spacing:-.01em}
+.lead{font-size:18px;max-width:42ch;margin:24px 0 0;opacity:.88}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.card{position:relative;border-radius:22px;aspect-ratio:1.13;overflow:hidden;border:0;padding:0;text-align:left;background:var(--c)}
+.card img{position:absolute;left:50%;top:44%;width:var(--w);transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 16px 16px rgba(30,45,25,.25))}
+.card:hover img{transform:translate(-50%,-50%) scale(1.06) rotate(-3deg)}
+.card .cn{position:absolute;left:18px;bottom:14px;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,2.4vw,30px)}
+.card .cp{position:absolute;right:16px;bottom:16px;font-weight:700;font-size:15px;background:var(--cream);padding:5px 13px;border-radius:20px}
+@media(max-width:900px){.deal{grid-template-columns:minmax(0,1fr)}}
+
+/* late night */
+.night{background:var(--nopal);color:var(--cream)}
+.night .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.night h2{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(56px,8vw,110px);line-height:.9;margin:0;letter-spacing:-.01em}
+.night h2 em{font-family:'Instrument Serif',serif;font-weight:400;color:#C9D9B8;display:block;font-size:.6em;letter-spacing:0}
+.hours{display:grid;gap:14px}
+.hr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;font-weight:600}
+.track{height:34px;border-radius:17px;background:rgba(244,238,220,.12);position:relative;overflow:hidden}
+.track b{position:absolute;top:0;bottom:0;left:var(--a);width:var(--b);background:#B3C9A3;border-radius:17px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;color:var(--nopal);font-size:13px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;margin-left:calc(7.5em + 14px);font-size:13px;opacity:.7}
+.note{font-size:13px;opacity:.7;margin-top:8px}
+@media(max-width:900px){.night .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* find */
+.find .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.find h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;margin:0 0 8px;grid-column:1/-1}
+.spot{background:var(--cream);border-radius:22px;padding:24px}
+.spot h3{margin:0;font-size:22px}
+.spot p{margin:8px 0 0;opacity:.85}
+@media(max-width:900px){.find .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#E9E2CA;padding:40px clamp(16px,4.5vw,64px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));opacity:0;background:var(--nopal);color:var(--cream);padding:14px 22px;border-radius:16px;font-weight:600;font-size:15px;z-index:50;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span class="mark"><img src="img/cilantro.webp" alt=""></span>Cilantro Club</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#deal">Student deal</a><a href="#night">Late night</a><a href="#find">Find us</a></div>
+  <div class="navr"><span class="hrs">Open till 2 AM</span><button class="pill order" type="button">Order now</button></div>
+</nav>
+
+<main id="top">
+<section class="hero" id="menu" aria-roledescription="carousel" aria-label="Student menu" style="padding-left:0;padding-right:0;padding-bottom:0">
+  <div class="stage" id="stage"></div>
+  <div class="panes" id="panes"></div>
+  <div class="ctrl">
+    <span class="count"><span id="num">01</span> / 04</span>
+    <span class="bar"><b id="bar"></b></span>
+    <div class="dots" id="dots"></div>
+    <div class="arw"><button type="button" id="prev" aria-label="Previous dish">←</button><button type="button" class="nx" id="next" aria-label="Next dish">→</button></div>
+  </div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</section>
+
+<section id="deal">
+  <div class="wrap deal">
+    <div>
+      <h2 class="big">Student<br>deal <b>15%</b></h2>
+      <p class="lead">Show your student card at the counter, or add your school email at checkout. Every order, every night, till 2 AM.</p>
+      <div class="btns"><button class="pill order" type="button">Claim my 15%</button><a class="pill ghost" href="#find">Find a location</a></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="night" id="night">
+  <div class="wrap">
+    <h2><em>Hungry at midnight?</em>Open till 2 AM</h2>
+    <div>
+      <div class="hours" id="hours"></div>
+      <div class="axis"><span>9 AM</span><span>3 PM</span><span>9 PM</span><span>3 AM</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap">
+    <h2>Find your nearest Club</h2>
+    <div class="spot"><h3>Campus Commons</h3><p>Ground floor, next to the library. Seats 40, plugs at every table.</p></div>
+    <div class="spot"><h3>Residence Row</h3><p>Walk-up window for late-night orders. Pick-up in about 8 minutes.</p></div>
+    <div class="spot"><h3>Delivery</h3><p>To every residence within 3 km, free on orders over $20.</p></div>
+    <p class="note" style="grid-column:1/-1;margin:0">Locations, prices and hours are sample content for this concept.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><img src="img/cilantro.webp" alt=""></span>Cilantro Club</a>
+    <span>Practice web design concept by Harshita Patel · Studio H28. Cilantro Club is a made-up brand, not a real restaurant.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status">This is a practice concept, so ordering isn't live.</div>
+
+<script>
+{
+const D=[
+ {key:'tacos',bg:'#B3C9A3',word:'TACOS',r:2.3,wc:'#F5EFDF',img:'streettacos',w:'36%',y:'26%',title:'The street taco',
+  desc:'Carne asada, guac, white onion and cilantro on warm corn tortillas. Three per plate.',price:'$9',
+  inside:[['Carne asada','avo_00'],['Salsa verde','jalapeno'],['Fresh lime','lime'],['Cilantro','cilantro']],
+  ing:[['lime',15,70,22,18],['cilantro',18,13,16,-20],['avo_01',8,87,30,30,1],['jalapeno',12,69,74,-30,1],['avo_03',6,10,32,-15]]},
+ {key:'burrito',bg:'#EFE7CF',word:'BURRITO',r:3.05,wc:'#8DA878',img:'burrito2',w:'49%',y:'33%',title:'The big burrito',
+  desc:'Rice, black beans, chicken tinga and crema, grilled shut. Built for a double lecture.',price:'$10',
+  inside:[['Chicken tinga','avo_00'],['Black beans','avo_04'],['Lime rice','lime'],['Crema','cilantro']],
+  ing:[['cilantro',17,12,26,20],['lime',14,73,27,-15],['avo_02',8,86,32,25,1],['jalapeno',12,50,78,40,1]]},
+ {key:'nachos',bg:'#BED09C',word:'NACHOS',r:2.95,wc:'#F5EFDF',img:'nachos',w:'44%',y:'29%',title:'The study-group nachos',
+  desc:'Corn chips, queso, pico de gallo, jalapeños and a bowl of guac. Made for sharing.',price:'$11',
+  inside:[['Queso','avo_00'],['Pico de gallo','lime'],['Jalapeño','jalapeno'],['Guacamole','avo_04']],
+  ing:[['avo_04',8,17,28,-30],['jalapeno',12.5,74,26,25],['lime',14,84,33,-20,1],['cilantro',16,10,15,15,1]]},
+ {key:'quesadilla',bg:'#F1EAD5',word:'QUESADILLA',r:4.36,wc:'#8DA878',img:'quesadilla',w:'33%',y:'29%',title:'The midnight quesadilla',
+  desc:'Oaxaca cheese, peppers and pulled chicken, crisped on the plancha till 2 AM.',price:'$8',
+  inside:[['Oaxaca cheese','avo_00'],['Peppers','jalapeno'],['Chicken','avo_04'],['Salsa roja','lime']],
+  ing:[['lime',15,71,27,10],['avo_01',8,19,32,-25],['cilantro',16,82,35,-10,1],['avo_03',7,68,77,30,1]]}
+];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),panes=$('panes'),hero=document.querySelector('.hero'),nav=document.querySelector('nav');
+stage.innerHTML=D.map((d,i)=>`<div class="slide" data-i="${i}" aria-hidden="true">
+  <div class="word" style="--r:${d.r};--wc:${d.wc}">${[...d.word].map(c=>`<span>${c}</span>`).join('')}</div>
+  ${d.ing.filter(g=>!g[5]).map(g=>ing(g)).join('')}
+  <div class="dish" style="--w:${d.w};--y:${d.y}"><img src="img/${d.img}.webp" alt="${d.title}"></div>
+  ${d.ing.filter(g=>g[5]).map(g=>ing(g)).join('')}
+</div>`).join('');
+function ing([n,w,x,y,r,b]){return `<div class="ing${b?' blur':''}" style="width:${w}%;left:${x}%;top:${y}%"><img src="img/${n}.webp" alt="" style="transform:rotate(${r}deg)"></div>`}
+panes.innerHTML=D.map((d,i)=>`<div class="info" data-i="${i}">
+  <div class="lab">0${i+1} · Student menu</div><h2 class="ttl">${d.title}</h2><p class="dsc">${d.desc}</p>
+  <div class="btns"><button class="pill order" type="button">Order now · ${d.price}</button><a class="pill ghost" href="#deal">Full menu</a></div>
+</div>
+<div class="inside" data-i="${i}"><div class="lab">Inside</div>${d.inside.map(([n,im])=>`<div class="row"><i><img src="img/${im}.webp" alt=""></i>${n}</div>`).join('')}</div>`).join('');
+$('dots').innerHTML=D.map((d,i)=>`<button type="button" aria-label="Show ${d.title}" data-i="${i}"></button>`).join('');
+const cards=[['streettacos','Street tacos','$9','#C9D9B8','56%'],['burrito2','Big burrito','$10','#E9DFC3','80%'],['nachos','Nachos','$11','#D3DEB4','70%'],['quesadilla','Quesadilla','$8','#DCE6CC','52%']];
+$('cards').innerHTML=cards.map(([im,n,p,c,w],i)=>`<button class="card" type="button" data-go="${i}" style="--c:${c};--w:${w}"><img src="img/${im}.webp" alt=""><span class="cn">${n}</span><span class="cp">${p}</span></button>`).join('');
+const hrs=[['Mon – Thu',2,17],['Fri – Sat',2,18],['Sunday',3,16]];
+$('hours').innerHTML=hrs.map(([d,a,b])=>`<div class="hr"><span>${d}</span><div class="track"><b style="--a:${a/18*100}%;--b:${(b-a)/18*100}%">${fmt(9+a)} – ${fmt(9+b)}</b></div></div>`).join('');
+function fmt(h){h%=24;return (h%12||12)+(h<12?' AM':' PM')}
+
+const DUR=5200,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1,timer=null,auto=!reduce;
+function show(i){
+  i=(i+D.length)%D.length; if(i===cur)return;
+  const prev=cur; cur=i;
+  stage.querySelectorAll('.slide').forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('off',k===prev);s.setAttribute('aria-hidden',k!==i)});
+  panes.querySelectorAll('[data-i]').forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('on',on);p.toggleAttribute('inert',!on)});
+  document.querySelectorAll('#dots button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  hero.style.setProperty('--bg',D[i].bg); document.documentElement.style.setProperty('--bg',D[i].bg);
+  $('num').textContent='0'+(i+1); $('live').textContent=D[i].title;
+  const bar=$('bar'); bar.classList.remove('run'); void bar.offsetWidth;
+  if(auto){bar.style.setProperty('--dur',DUR+'ms');bar.classList.add('run');clearTimeout(timer);timer=setTimeout(()=>show(cur+1),DUR)}
+}
+function user(i){auto=false;clearTimeout(timer);$('bar').classList.remove('run');show(i)}
+$('next').addEventListener('click',()=>user(cur+1));
+$('prev').addEventListener('click',()=>user(cur-1));
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)user(+b.dataset.i)});
+$('cards').addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(!c)return;user(+c.dataset.go);hero.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const r=hero.getBoundingClientRect(); if(r.bottom<80||r.top>innerHeight*.6)return;
+  if(e.key==='ArrowRight')user(cur+1); if(e.key==='ArrowLeft')user(cur-1);
+});
+let sx=null;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX});
+stage.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)user(cur+(dx<0?1:-1))});
+stage.style.touchAction='pan-y';
+hero.addEventListener('mouseenter',()=>{if(auto){clearTimeout(timer);$('bar').style.animationPlayState='paused'}});
+hero.addEventListener('mouseleave',()=>{if(auto){$('bar').style.animationPlayState='running';const t=cur;timer=setTimeout(()=>{if(cur===t)show(cur+1)},DUR/2)}});
+const toast=$('toast');let tt;
+document.addEventListener('click',e=>{if(!e.target.closest('.order'))return;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)});
+show(0);
+}
+</script>
+</body>
+</html>
